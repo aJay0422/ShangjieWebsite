@@ -26,15 +26,12 @@ const STUDY_NOTES = [
   },
 ];
 
-(function renderNotes() {
-  const grid = document.getElementById("notes-grid");
-  if (!grid) return;
-  grid.innerHTML = STUDY_NOTES.map(
-    (n) => `
-    <a class="note-card glass reveal" href="${encodeURI(n.file)}" target="_blank" rel="noopener">
-      <span class="note-card__tag">${n.tag}</span>
-      <span class="note-card__title">${n.title}</span>
-      <span class="note-card__open">Open note &rarr;</span>
+const grid = document.getElementById("notes-grid");
+if (grid) grid.innerHTML = STUDY_NOTES.map(
+  ({ title, tag, file }, index) => `
+    <a class="note" href="${encodeURI(file)}">
+      <span aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+      <div><small>${tag}</small><h3>${title}</h3></div>
+      <svg aria-hidden="true"><use href="#out"/></svg>
     </a>`
-  ).join("");
-})();
+).join("");
