@@ -88,7 +88,6 @@ figure img {
   aspect-ratio: 1 / 1.03;
   object-fit: cover;
   object-position: center 33%;
-  filter: brightness(1.23) contrast(1.09) saturate(1.5);
 }
 figcaption {
   display: flex;
